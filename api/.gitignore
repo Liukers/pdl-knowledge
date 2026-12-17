@@ -1,0 +1,58 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/go-vue-admin-api
+/main
+/admin-server
+go-vue-admin-api
+
+# Go workspace
+go.work
+
+# Dependencies
+# vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# 本地配置（含数据库密码/JWT密钥等敏感信息，模板见 setting.example.yaml）
+setting.yaml
+
+# Temp
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Debug
+debug
+__debug_bin
+
+/tmp
+.air.toml
+
+# 上传文件存储目录
+/uploads/

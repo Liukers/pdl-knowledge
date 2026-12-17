@@ -1,0 +1,42 @@
+{
+  "normal": {
+    "request": {
+      "conversation_id": "44444444-4444-4444-4444-444444444444",
+      "question": "员工年假如何计算？",
+      "kb_ids": ["55555555-5555-5555-5555-555555555555"]
+    },
+    "created_at": "2026-12-02T03:00:00Z",
+    "events": [
+      {"event":"meta","data":{"conversation_id":"44444444-4444-4444-4444-444444444444","message_id":"66666666-6666-6666-6666-666666666666"}},
+      {"event":"token","data":{"text":"正式员工"}},
+      {"event":"token","data":{"text":"每年带薪年假 15 天。"}},
+      {"event":"citations","data":{"items":[{"ordinal":1,"chunk_id":"77777777-7777-7777-7777-777777777777"}]}},
+      {"event":"done","data":{"outcome":"answered"}}
+    ]
+  },
+  "cancelled": {
+    "events": [
+      {"event":"meta","data":{"conversation_id":"44444444-4444-4444-4444-444444444444","message_id":"66666666-6666-6666-6666-666666666666"}},
+      {"event":"token","data":{"text":"部分回答"}},
+      {"event":"done","data":{"outcome":"cancelled"}}
+    ]
+  },
+  "errors": [
+    {"case":"unauthorized","http":401,"body":{"code":"UNAUTHORIZED","message":"令牌无效","request_id":"33333333-3333-3333-3333-333333333333"}},
+    {"case":"forbidden","http":403,"body":{"code":"FORBIDDEN","message":"无该知识库权限","request_id":"33333333-3333-3333-3333-333333333333"}},
+    {"case":"not_found","http":404,"body":{"code":"NOT_FOUND","message":"对象不存在","request_id":"33333333-3333-3333-3333-333333333333"}},
+    {"case":"validation","http":400,"body":{"code":"VALIDATION_FAILED","message":"kb_ids 不能为空","request_id":"33333333-3333-3333-3333-333333333333"}},
+    {"case":"provider","http":502,"body":{"code":"PROVIDER_ERROR","message":"上游模型暂不可用","request_id":"33333333-3333-3333-3333-333333333333"}}
+  ],
+  "pagination": {"items":[],"total":0,"page":1,"page_size":20},
+  "roles": ["system_admin","kb_admin","editor","reader","guest"],
+  "document_states": ["uploaded","queued","parsing","chunking","embedding","indexing","ready","failed"],
+  "message_outcomes": ["answered","no_evidence","cancelled","failed"],
+  "compensation_cases": [
+    {"case":"upload_orphan","store":"mysql","task":"compensation_task","retry":"3_attempts","terminal":"dead","idempotency":"object_key"},
+    {"case":"kb_delete","store":"mysql+postgres","task":"compensation_task+document_progress","retry":"3_attempts","terminal":"deleting_dead","idempotency":"kb_id"},
+    {"case":"duplicate_reindex","store":"postgres","task":"ingest_job","retry":"return_existing","terminal":"failed","idempotency":"document_active_job"},
+    {"case":"worker_restart","store":"postgres","task":"ingest_job","retry":"lease_takeover","terminal":"failed","idempotency":"chunk_unique_constraint"},
+    {"case":"evaluation_restart","store":"postgres","task":"evaluation_run","retry":"resume_persisted_cases","terminal":"failed","idempotency":"run_id"}
+  ]
+}

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "gold-001",
+    "question": "年假制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "年假"
+    ],
+    "source_text": "正式员工每年带薪年假十五天。",
+    "content_hash": "4fbcb4aea789b1494b522a10b27923be07b7c1dc3088339e96e4b50c225e90d1"
+  },
+  {
+    "id": "gold-002",
+    "question": "病假制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "病假"
+    ],
+    "source_text": "每年全薪病假为六天。",
+    "content_hash": "ac8bac607776aa39f013ccdc88caa28a5f0246994fe06cc011553ad9bee0b206"
+  },
+  {
+    "id": "gold-003",
+    "question": "报销制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "报销"
+    ],
+    "source_text": "差旅报销必须提供合法有效发票。",
+    "content_hash": "4891d2af743b775d9f7faaa39c238e02248da643b5f8638f8d8f73872ac2888a"
+  },
+  {
+    "id": "gold-004",
+    "question": "出差制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "出差"
+    ],
+    "source_text": "跨城出差需要提前两个工作日审批。",
+    "content_hash": "1b73f530dfad2b74bea4f34a644e26b0f2997a5e7af11aaebabdbaf1d29e712c"
+  },
+  {
+    "id": "gold-005",
+    "question": "加班制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "加班"
+    ],
+    "source_text": "工作日加班优先安排调休。",
+    "content_hash": "018a7f00be8251725805f4a11d7a4130761b0e24532ba5fc0ee08f9138af9c7a"
+  },
+  {
+    "id": "gold-006",
+    "question": "试用期制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "试用期"
+    ],
+    "source_text": "新员工试用期为三个月。",
+    "content_hash": "710b5692ba0a134e11c1aa65e99c0876bb5f4d0cbef4ddb6643da960e27419fc"
+  },
+  {
+    "id": "gold-007",
+    "question": "离职制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "离职"
+    ],
+    "source_text": "正式员工离职需提前三十天通知。",
+    "content_hash": "b217f209b2c3208b79b688fbdbcd6beec6fa8af0182789fbe8b11c802032d2a3"
+  },
+  {
+    "id": "gold-008",
+    "question": "社保制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "社保"
+    ],
+    "source_text": "社保由公司与员工依法共同缴纳。",
+    "content_hash": "a4a5a2ada955d83c664eecffa0109a39481cc06bdc5d09e52efd41f731e9ee59"
+  },
+  {
+    "id": "gold-009",
+    "question": "工资制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "工资"
+    ],
+    "source_text": "工资每月十日发放。",
+    "content_hash": "bf853095094e37dfa52673d100ae4e853a0537576e31976686ffce29dcc4d3e5"
+  },
+  {
+    "id": "gold-010",
+    "question": "奖金制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "奖金"
+    ],
+    "source_text": "年度奖金依据绩效评定发放。",
+    "content_hash": "9032ac0a2a44b2c7ef86e9ad6ab824359c0422fe8510204ec7a0ca7a2cc242f3"
+  },
+  {
+    "id": "gold-011",
+    "question": "设备制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "设备"
+    ],
+    "source_text": "办公电脑遗失需当日上报。",
+    "content_hash": "22df119b3e259a57deecb6a4ff3fe834636a18ace0205f136ebf1d30463333ac"
+  },
+  {
+    "id": "gold-012",
+    "question": "门禁制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "门禁"
+    ],
+    "source_text": "门禁卡不得转借他人。",
+    "content_hash": "8565aa788e34328ecb338f414959d7b00f70391a4d61e783cb39436c4f913ad1"
+  },
+  {
+    "id": "gold-013",
+    "question": "保密制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "保密"
+    ],
+    "source_text": "客户资料不得上传公共网盘。",
+    "content_hash": "13d6ba0721f5df5318b723d2771642e96936baadde5e45981ddcf8dc430d000b"
+  },
+  {
+    "id": "gold-014",
+    "question": "备份制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "备份"
+    ],
+    "source_text": "项目文件每周执行一次备份。",
+    "content_hash": "b56053c1f3ab453e394e7ca0b52639ef224e479dde3afed77060b21eb31e8cef"
+  },
+  {
+    "id": "gold-015",
+    "question": "安全制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "安全"
+    ],
+    "source_text": "发现安全事件应在一小时内报告。",
+    "content_hash": "dfeb37210a2ae84563324ff51463a602ead2ca09cf273e37ff4fbc94b937f9c2"
+  },
+  {
+    "id": "gold-016",
+    "question": "会议制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "会议"
+    ],
+    "source_text": "项目例会每周一上午十点举行。",
+    "content_hash": "6be49f78bba9ca53eab635ecf8118e823b3f4218ce7decbb7c3884ae3a8ca44f"
+  },
+  {
+    "id": "gold-017",
+    "question": "验收制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "验收"
+    ],
+    "source_text": "项目验收需要客户书面确认。",
+    "content_hash": "d79d0550ecf7e89c9643c944b0b75e24ae562202aa03995adc4ea0411e30c6a4"
+  },
+  {
+    "id": "gold-018",
+    "question": "联系制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "联系"
+    ],
+    "source_text": "项目支持邮箱为support@example.com。",
+    "content_hash": "468780d91e659abc0157ba40d272b98ebf0fb5c2f5337f27d7aee17254501cca"
+  },
+  {
+    "id": "gold-019",
+    "question": "部署制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "部署"
+    ],
+    "source_text": "生产部署必须执行双人复核。",
+    "content_hash": "48cdac2629be4afd7b10f8e17b96ad8c00d81e7d22e37890de1f357584b63abf"
+  },
+  {
+    "id": "gold-020",
+    "question": "版本制度的具体规定是什么？",
+    "answerable": true,
+    "document": "golden-source.md",
+    "heading_path": [
+      "金标准",
+      "版本"
+    ],
+    "source_text": "紧急修复版本需要补充回归测试。",
+    "content_hash": "ac16f7397cd2084709b271b67373024358fd4af004f60070939c5033ba073021"
+  },
+  {
+    "id": "gold-021",
+    "question": "公司班车几点发车？",
+    "answerable": false,
+    "document": "golden-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "gold-022",
+    "question": "办公室乒乓球台在哪里？",
+    "answerable": false,
+    "document": "golden-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "gold-023",
+    "question": "董事长私人电话是多少？",
+    "answerable": false,
+    "document": "golden-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "gold-024",
+    "question": "公司明年股价是多少？",
+    "answerable": false,
+    "document": "golden-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "gold-025",
+    "question": "食堂下周三菜单是什么？",
+    "answerable": false,
+    "document": "golden-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "gold-026",
+    "question": "停车场月卡多少钱？",
+    "answerable": false,
+    "document": "golden-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "gold-027",
+    "question": "公司是否提供宿舍？",
+    "answerable": false,
+    "document": "golden-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "gold-028",
+    "question": "本周天气如何？",
+    "answerable": false,
+    "document": "golden-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "gold-029",
+    "question": "总经理午餐吃什么？",
+    "answerable": false,
+    "document": "golden-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "gold-030",
+    "question": "附近电影院票价是多少？",
+    "answerable": false,
+    "document": "golden-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  }
+]

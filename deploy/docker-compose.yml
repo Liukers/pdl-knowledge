@@ -1,0 +1,107 @@
+name: pdl-knowledge
+
+services:
+  mysql:
+    image: mysql:8.4.8
+    container_name: ${PDL_MYSQL_CONTAINER:-pdl-knowledge-mysql}
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${PDL_MYSQL_ROOT_PASSWORD:?must be set in deploy/.env}
+      MYSQL_DATABASE: ${PDL_MYSQL_DATABASE:-pdl_knowledge}
+      MYSQL_USER: ${PDL_MYSQL_USER:-pdl}
+      MYSQL_PASSWORD: ${PDL_MYSQL_PASSWORD:?must be set in deploy/.env}
+      TZ: Etc/UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+00:00
+    ports:
+      - "127.0.0.1:${PDL_MYSQL_PORT:-13306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - pdl-knowledge
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysqladmin ping -h 127.0.0.1 -uroot --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg17-bookworm
+    container_name: ${PDL_POSTGRES_CONTAINER:-pdl-knowledge-postgres}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PDL_POSTGRES_DATABASE:-pdl_knowledge}
+      POSTGRES_USER: ${PDL_POSTGRES_USER:-pdl}
+      POSTGRES_PASSWORD: ${PDL_POSTGRES_PASSWORD:?must be set in deploy/.env}
+      PGDATA: /var/lib/postgresql/data/pgdata
+      TZ: Etc/UTC
+    ports:
+      - "127.0.0.1:${PDL_POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - pdl-knowledge
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    container_name: ${PDL_MINIO_CONTAINER:-pdl-knowledge-minio}
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${PDL_MINIO_ROOT_USER:-pdl_admin}
+      MINIO_ROOT_PASSWORD: ${PDL_MINIO_ROOT_PASSWORD:?must be set in deploy/.env}
+      TZ: Etc/UTC
+    ports:
+      - "127.0.0.1:${PDL_MINIO_API_PORT:-19000}:9000"
+      - "127.0.0.1:${PDL_MINIO_CONSOLE_PORT:-19001}:9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      - pdl-knowledge
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    container_name: ${PDL_MINIO_INIT_CONTAINER:-pdl-knowledge-minio-init}
+    restart: "no"
+    entrypoint: ["/bin/sh", "/scripts/init-minio.sh"]
+    environment:
+      MINIO_ROOT_USER: ${PDL_MINIO_ROOT_USER:-pdl_admin}
+      MINIO_ROOT_PASSWORD: ${PDL_MINIO_ROOT_PASSWORD:?must be set in deploy/.env}
+      PDL_MINIO_ACCESS_KEY: ${PDL_MINIO_ACCESS_KEY:-pdl_app}
+      PDL_MINIO_SECRET_KEY: ${PDL_MINIO_SECRET_KEY:?must be set in deploy/.env}
+      PDL_MINIO_BUCKET: ${PDL_MINIO_BUCKET:-pdl-knowledge}
+    volumes:
+      - ./scripts/init-minio.sh:/scripts/init-minio.sh:ro
+    networks:
+      - pdl-knowledge
+    depends_on:
+      minio:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
+    name: ${PDL_MYSQL_VOLUME:-pdl_knowledge_mysql_data}
+  postgres-data:
+    name: ${PDL_POSTGRES_VOLUME:-pdl_knowledge_postgres_data}
+  minio-data:
+    name: ${PDL_MINIO_VOLUME:-pdl_knowledge_minio_data}
+
+networks:
+  pdl-knowledge:
+    name: ${PDL_NETWORK_NAME:-pdl_knowledge_network}
+    driver: bridge

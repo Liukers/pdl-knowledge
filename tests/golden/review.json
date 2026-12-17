@@ -1,0 +1,332 @@
+[
+  {
+    "id": "review-001",
+    "question": "新员工入职当天需要完成什么手续？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "入职登记"
+    ],
+    "source_text": "新员工入职当日完成账号开通。",
+    "content_hash": "6865c9e46497f6f303396626e0c44f6ba08fdbb385a5f3d4c8e7b105a46a4151"
+  },
+  {
+    "id": "review-002",
+    "question": "固定期限合同到期前多久评估续签？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "合同续签"
+    ],
+    "source_text": "固定期限合同到期前三十日评估续签。",
+    "content_hash": "b4f953b3d380fa576ea499c42b507c76b84b042dacd5feef3b3a5a29d73af93a"
+  },
+  {
+    "id": "review-003",
+    "question": "试用期员工的转正评估在什么时候完成？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "转正评估"
+    ],
+    "source_text": "试用期结束前五个工作日完成转正评估。",
+    "content_hash": "870bed0e6dd1c6ddcc9b85f1bc9f7bda85de6b23a41f46b4a76bd75e83e0c454"
+  },
+  {
+    "id": "review-004",
+    "question": "标准工作日的上下班时间如何安排？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "标准工时"
+    ],
+    "source_text": "标准工作日工作时间为九点至十八点。",
+    "content_hash": "2da24917440fd6fdbdab757c6c0a285c2007a867832c7ca6292cbe85e62dec2a"
+  },
+  {
+    "id": "review-005",
+    "question": "公司规定的午休时段是什么？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "午休时间"
+    ],
+    "source_text": "工作日午休为十二点至十三点。",
+    "content_hash": "ddea3cce7491e7d87aed823ac344dc1ef4c0e05f1cd47db1138af5b896caa28f"
+  },
+  {
+    "id": "review-006",
+    "question": "申请远程办公需要提前多久？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "远程办公"
+    ],
+    "source_text": "远程办公需提前一个工作日申请。",
+    "content_hash": "e5e1283177e9d78749995399ef34cc34196be218aa97ff7187fa06dc263bb59f"
+  },
+  {
+    "id": "review-007",
+    "question": "外勤人员什么时候登记客户拜访记录？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "外勤登记"
+    ],
+    "source_text": "外勤人员应在当天登记客户拜访记录。",
+    "content_hash": "4fc0c26e3f9a89a6608e0af0bcb6f44c4d4c696859853e0ee6edab24697b9f2c"
+  },
+  {
+    "id": "review-008",
+    "question": "新员工必须在什么期限内完成信息安全培训？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "安全培训"
+    ],
+    "source_text": "新员工首月必须完成信息安全培训。",
+    "content_hash": "2f0af5fe8dcfc6209295c307934bb3492a43ef2bbfd4e412853549dfd34f63e0"
+  },
+  {
+    "id": "review-009",
+    "question": "是否可以在公共聊天群发送账号密码？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "密码传递"
+    ],
+    "source_text": "账号密码不得通过公共聊天群发送。",
+    "content_hash": "c74ad187fa3b00522246a082e5a8a95f435f8eb91968ee171cf2cef59036e3fa"
+  },
+  {
+    "id": "review-010",
+    "question": "员工离职时办公终端何时归还？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "终端归还"
+    ],
+    "source_text": "离职当日归还全部办公终端。",
+    "content_hash": "03cf3ec476f37183096b10544825630bb3d4024c15607d04792f4dc1abff6d14"
+  },
+  {
+    "id": "review-011",
+    "question": "客户合同应标记为什么资料级别？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "数据分级"
+    ],
+    "source_text": "客户合同统一标记为内部机密资料。",
+    "content_hash": "f3a877b08d6f5ba604bd87ae0cd59dc76a8a187cf8713504c9a0fc166e35f9cd"
+  },
+  {
+    "id": "review-012",
+    "question": "项目归档文件的名称需要包含哪些信息？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "文件命名"
+    ],
+    "source_text": "项目归档文件应包含日期和版本号。",
+    "content_hash": "e433a0ac505dd3be5b2cb650610451c6545edc888395fe49400828dcbd035473"
+  },
+  {
+    "id": "review-013",
+    "question": "生产代码合并前需要怎样的评审？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "代码评审"
+    ],
+    "source_text": "生产代码合并前必须通过至少一名同事评审。",
+    "content_hash": "66d1f6af44947d76bb3f73e2cd1918700d20e14b25bc3367d02e6b6704f06e1e"
+  },
+  {
+    "id": "review-014",
+    "question": "生产变更通常安排在什么时间？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "变更窗口"
+    ],
+    "source_text": "生产变更统一安排在工作日二十点后。",
+    "content_hash": "e1418a84cfc5fd28335122518b5af704620bc10c73bbe005fa891d8368181092"
+  },
+  {
+    "id": "review-015",
+    "question": "重大故障值班人员需要多久响应？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "故障值班"
+    ],
+    "source_text": "重大故障值班人员需在十分钟内响应。",
+    "content_hash": "010927a0fedf30e04dfed81183bb9b19da4036659a21ba405b8ec23b6f0cb8b3"
+  },
+  {
+    "id": "review-016",
+    "question": "重大故障应在多长时间内完成复盘？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "故障复盘"
+    ],
+    "source_text": "重大故障应在两个工作日内完成复盘。",
+    "content_hash": "f42e0d3fa72e7242a230b0eec924e0c198b685d41588c800555851ecc0bb5d01"
+  },
+  {
+    "id": "review-017",
+    "question": "超过五千元的采购需要谁审批？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "采购审批"
+    ],
+    "source_text": "单笔超过五千元的采购需要总经理审批。",
+    "content_hash": "763d90b9e445d5dcde3ae1d7f48a1621409914e32e41f11095707ace4de3f636"
+  },
+  {
+    "id": "review-018",
+    "question": "向供应商付款前需要核对哪些材料？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "付款核对"
+    ],
+    "source_text": "供应商付款前应完成合同和验收单核对。",
+    "content_hash": "4d51f63195fc6d2c8f0d7539d25e6ddabca7ab07dd4053e5e3cef4619ee4db4a"
+  },
+  {
+    "id": "review-019",
+    "question": "增值税发票抬头应与什么保持一致？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "发票主体"
+    ],
+    "source_text": "增值税发票抬头必须与签约主体一致。",
+    "content_hash": "226afc81f5691e6796dd5577dd394af99b1a2d325ac8da6cedd9dd34409d2cb5"
+  },
+  {
+    "id": "review-020",
+    "question": "合同盖章前必须完成哪项审核？",
+    "answerable": true,
+    "document": "review-source.md",
+    "heading_path": [
+      "独立复核",
+      "合同盖章"
+    ],
+    "source_text": "合同盖章前必须完成法务审核。",
+    "content_hash": "0392950bdbf79350b7057a720319f3f41cf927088e09f901eef17f63728dfb07"
+  },
+  {
+    "id": "review-021",
+    "question": "办公楼电梯维保人员的联系电话是多少？",
+    "answerable": false,
+    "document": "review-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "review-022",
+    "question": "前台今天收到了多少件快递？",
+    "answerable": false,
+    "document": "review-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "review-023",
+    "question": "董事长明天的午餐吃什么？",
+    "answerable": false,
+    "document": "review-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "review-024",
+    "question": "公司下一季度的股价是多少？",
+    "answerable": false,
+    "document": "review-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "review-025",
+    "question": "附近健身房年卡多少钱？",
+    "answerable": false,
+    "document": "review-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "review-026",
+    "question": "公司茶水间今天供应哪种咖啡？",
+    "answerable": false,
+    "document": "review-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "review-027",
+    "question": "总经理的私人车牌号是什么？",
+    "answerable": false,
+    "document": "review-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "review-028",
+    "question": "员工宿舍今晚的无线网络密码是什么？",
+    "answerable": false,
+    "document": "review-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "review-029",
+    "question": "客户昨天晚上的聚餐地点在哪里？",
+    "answerable": false,
+    "document": "review-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  },
+  {
+    "id": "review-030",
+    "question": "明天公司门口的快递柜还有几个空位？",
+    "answerable": false,
+    "document": "review-source.md",
+    "heading_path": [],
+    "source_text": "",
+    "content_hash": ""
+  }
+]

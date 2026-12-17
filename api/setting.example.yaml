@@ -1,0 +1,100 @@
+# go-vue-admin-api 配置模板
+# 使用方法：复制本文件为 setting.yaml 后再启动服务
+#   cp setting.example.yaml setting.yaml
+# 注意：setting.yaml 含数据库密码、JWT密钥等敏感信息，已被 .gitignore 忽略，切勿提交到仓库
+
+system:
+  # 端口
+  addr: 8080
+  # 运行模式 debug/release
+  mode: debug
+  # 数据库配置
+  db-type: mysql
+  # 是否信任代理传来的 X-Forwarded-For / X-Real-Ip
+  # 生产环境使用反向代理（Nginx/Traefik）时设为 true，直连模式保持 false
+  trust-proxy: false
+  # casbin配置
+  casbin-config: |
+    [request_definition]
+    r = sub, obj, act
+
+    [policy_definition]
+    p = sub, obj, act
+
+    [role_definition]
+    g = _, _
+
+    [policy_effect]
+    e = some(where (p.eft == allow))
+
+    [matchers]
+    m = g(r.sub, p.sub) && keyMatch2(r.obj, p.obj) && (r.act == p.act || p.act == '*')
+
+# mysql配置
+mysql:
+  path: localhost
+  port: 3306
+  config: "charset=utf8mb4&collation=utf8mb4_unicode_ci&parseTime=True&loc=Local"
+  db-name: go-vue-admin
+  username: root
+  password: "your-db-password"  # 修改为实际数据库密码
+  max-idle-conns: 10
+  max-open-conns: 100
+  log-mode: info  # 生产环境建议改为 warn，避免全量SQL及参数进入日志
+  log-zap: true
+
+# jwt配置
+jwt:
+  # 密钥（至少32字节，生成方式: openssl rand -base64 48）
+  # release模式下使用占位符或已知弱密钥将拒绝启动
+  signing-key: please-change-me-use-openssl-rand-base64-48
+  # accessToken 过期时间（小时，支持小数如 0.02=72秒，便于测试），用于访问业务接口
+  access-token-expires-time: 2
+  # refreshToken 过期时间（小时，支持小数），用于换取新的 accessToken，建议 7 天以上
+  refresh-token-expires-time: 168
+  # 兼容旧配置：accessToken 过期时间（小时），当 access-token-expires-time 未配置时生效
+  expires-time: 24
+  # 自动刷新缓冲时间（小时，支持小数）：accessToken 过期前多久触发无感刷新
+  buffer-time: 1
+  # 签发者
+  issuer: go-vue-admin
+
+# zap日志配置
+zap:
+  level: info
+  format: console
+  prefix: '[go-vue-admin]'
+  director: logs
+  show-line: true
+  encode-level: LowercaseColorLevelEncoder
+  stacktrace-key: stacktrace
+  log-in-console: true
+
+# casbin配置
+casbin:
+  model-path: './rbac_model.conf'
+
+# 跨域配置
+# 开发环境：如需调试可临时将 allow-all 设为 true，但会忽略 whitelist
+# 生产环境：必须设置 allow-all: false，并在 whitelist 中配置具体的前端域名
+cors:
+  mode: strict-whitelist
+  whitelist:
+    # 开发环境前端地址
+    - allow-origin: "http://localhost:8848"
+      allow-headers: "content-type, authorization, x-requested-with, x-refresh-token"
+      allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
+      expose-headers: "Content-Length, Access-Control-Allow-Origin, Access-Control-Allow-Headers, Content-Type, Authorization, X-Refresh-Token"
+      allow-credentials: true
+    - allow-origin: "http://127.0.0.1:8848"
+      allow-headers: "content-type, authorization, x-requested-with, x-refresh-token"
+      allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
+      expose-headers: "Content-Length, Access-Control-Allow-Origin, Access-Control-Allow-Headers, Content-Type, Authorization, X-Refresh-Token"
+      allow-credentials: true
+    # 生产环境前端地址（部署时修改）
+    # - allow-origin: "http://your-frontend-domain.com"
+    #   allow-headers: "content-type, authorization, x-requested-with, x-refresh-token"
+    #   allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
+    #   expose-headers: "Content-Length, Access-Control-Allow-Origin, Access-Control-Allow-Headers, Content-Type, Authorization, X-Refresh-Token"
+    #   allow-credentials: true
+  allow-all: false  # 生产环境必须设为 false；开发环境如需跨域调试可临时改为 true

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="836" height="272" viewBox="0 0 836 272" role="img" aria-labelledby="title">
+  <title id="title">PDL Knowledge</title>
+  <rect x="1" y="1" width="834" height="270" rx="24" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="2"/>
+  <g transform="translate(24 24)">
+    <g fill="#000000" fill-rule="evenodd">
+      <path d="M 0 0 L 203 0 C 236.1371 0 263 29.5492 263 66 C 263 102.4508 236.1371 132 203 132 L 36 132 L 36 224 L 0 224 L 0 96 L 203 96 C 216.2548 96 227 83.0163 227 67 C 227 50.9837 216.2548 38 203 38 L 0 38 Z"/>
+      <path d="M 0 0 L 137 0 C 193.8853 0 240 50.1441 240 112 C 240 173.8559 193.8853 224 137 224 L 0 224 Z M 36 38 L 137 38 C 173.4508 38 203 71.1309 203 112 C 203 152.8691 173.4508 186 137 186 L 36 186 Z" transform="translate(307.0 0)"/>
+      <path d="M 0 0 L 36 0 L 36 186 L 197 186 L 197 224 L 0 224 Z" transform="translate(591.0 0)"/>
+    </g>
+  </g>
+</svg>

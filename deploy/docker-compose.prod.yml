@@ -1,0 +1,231 @@
+name: ${PDL_PROD_PROJECT:-pdl-knowledge-prod}
+
+x-ai-environment: &ai-environment
+  PDL_SERVICE_TOKEN: ${PDL_SERVICE_TOKEN:?}
+  PDL_PG_DSN: ${PDL_PG_DSN:?}
+  PDL_MINIO_ENDPOINT: http://minio:9000
+  PDL_MINIO_ACCESS_KEY: ${PDL_MINIO_ACCESS_KEY:?}
+  PDL_MINIO_SECRET_KEY: ${PDL_MINIO_SECRET_KEY:?}
+  PDL_MINIO_BUCKET: ${PDL_MINIO_BUCKET:-pdl-knowledge}
+  PDL_CHAT_VENDOR: ${PDL_CHAT_VENDOR:-aliyun}
+  PDL_CHAT_BASE_URL: ${PDL_CHAT_BASE_URL:?}
+  PDL_CHAT_API_KEY: ${PDL_CHAT_API_KEY:?}
+  PDL_CHAT_MODEL: ${PDL_CHAT_MODEL:?}
+  PDL_CHAT_THINKING_MODE: ${PDL_CHAT_THINKING_MODE:-disabled}
+  PDL_CHAT_TEMPERATURE: ${PDL_CHAT_TEMPERATURE:-}
+  PDL_EMBEDDING_BASE_URL: ${PDL_EMBEDDING_BASE_URL:?}
+  PDL_EMBEDDING_API_KEY: ${PDL_EMBEDDING_API_KEY:?}
+  PDL_EMBEDDING_MODEL: ${PDL_EMBEDDING_MODEL:?}
+  PDL_EMBEDDING_DIMENSIONS: ${PDL_EMBEDDING_DIMENSIONS:-1024}
+  PDL_SIMILARITY_THRESHOLD: ${PDL_SIMILARITY_THRESHOLD:-0.6266976640975941}
+  PDL_WORKER_HEARTBEAT_TIMEOUT_SECONDS: ${PDL_WORKER_HEARTBEAT_TIMEOUT_SECONDS:-15}
+  PDL_HEALTH_DISK_MIN_FREE_MB: ${PDL_HEALTH_DISK_MIN_FREE_MB:-256}
+  PDL_HEALTH_DISK_PATH: /
+  PDL_INGESTION_MAX_TEXT_CHARS: ${PDL_INGESTION_MAX_TEXT_CHARS:-2000000}
+  PDL_INGESTION_MAX_CHUNKS: ${PDL_INGESTION_MAX_CHUNKS:-4000}
+  PDL_EMBEDDING_BATCH_MAX_CHARS: ${PDL_EMBEDDING_BATCH_MAX_CHARS:-8000}
+  PDL_EMBEDDING_BATCH_PACE_SECONDS: ${PDL_EMBEDDING_BATCH_PACE_SECONDS:-0.25}
+
+services:
+  mysql:
+    image: mysql:8.4.8
+    container_name: ${PDL_PROD_NAME:-pdl-prod}-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${PDL_MYSQL_ROOT_PASSWORD:?}
+      MYSQL_DATABASE: ${PDL_MYSQL_DATABASE:-pdl_knowledge}
+      MYSQL_USER: ${PDL_MYSQL_USER:-pdl}
+      MYSQL_PASSWORD: ${PDL_MYSQL_PASSWORD:?}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks: [pdl]
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysqladmin ping -h 127.0.0.1 -uroot --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    deploy:
+      resources:
+        limits: {cpus: "0.35", memory: 768M}
+
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg17-bookworm
+    container_name: ${PDL_PROD_NAME:-pdl-prod}-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PDL_POSTGRES_DATABASE:-pdl_knowledge}
+      POSTGRES_USER: ${PDL_POSTGRES_USER:-pdl}
+      POSTGRES_PASSWORD: ${PDL_POSTGRES_PASSWORD:?}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [pdl]
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    deploy:
+      resources:
+        limits: {cpus: "0.35", memory: 768M}
+
+  minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    container_name: ${PDL_PROD_NAME:-pdl-prod}-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${PDL_MINIO_ROOT_USER:-pdl_admin}
+      MINIO_ROOT_PASSWORD: ${PDL_MINIO_ROOT_PASSWORD:?}
+    volumes:
+      - minio-data:/data
+    networks: [pdl]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    deploy:
+      resources:
+        limits: {cpus: "0.10", memory: 256M}
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    container_name: ${PDL_PROD_NAME:-pdl-prod}-minio-init
+    restart: "no"
+    entrypoint: ["/bin/sh", "/scripts/init-minio.sh"]
+    environment:
+      MINIO_ROOT_USER: ${PDL_MINIO_ROOT_USER:-pdl_admin}
+      MINIO_ROOT_PASSWORD: ${PDL_MINIO_ROOT_PASSWORD:?}
+      PDL_MINIO_ACCESS_KEY: ${PDL_MINIO_ACCESS_KEY:?}
+      PDL_MINIO_SECRET_KEY: ${PDL_MINIO_SECRET_KEY:?}
+      PDL_MINIO_BUCKET: ${PDL_MINIO_BUCKET:-pdl-knowledge}
+    volumes:
+      - ./scripts/init-minio.sh:/scripts/init-minio.sh:ro
+    networks: [pdl]
+    depends_on:
+      minio:
+        condition: service_healthy
+
+  ai:
+    image: ${PDL_AI_IMAGE:-pdl-knowledge-ai:dev}
+    build:
+      context: ../ai
+    container_name: ${PDL_PROD_NAME:-pdl-prod}-ai
+    restart: unless-stopped
+    environment: *ai-environment
+    networks: [pdl]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import os,urllib.request; r=urllib.request.Request('http://127.0.0.1:8000/internal/health/live',headers={'X-Service-Token':os.environ['PDL_SERVICE_TOKEN']}); urllib.request.urlopen(r,timeout=3)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    deploy:
+      resources:
+        limits: {cpus: "0.35", memory: 512M}
+
+  worker:
+    image: ${PDL_AI_IMAGE:-pdl-knowledge-ai:dev}
+    container_name: ${PDL_PROD_NAME:-pdl-prod}-worker
+    restart: unless-stopped
+    command: ["python", "-m", "app.worker", "--owner", "production-worker"]
+    environment:
+      <<: *ai-environment
+      PDL_WORKER_VERSION: ${PDL_RELEASE_VERSION:-dev}
+    networks: [pdl]
+    depends_on:
+      ai:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits: {cpus: "0.45", memory: 512M}
+
+  api:
+    image: ${PDL_API_IMAGE:-pdl-knowledge-api:dev}
+    build:
+      context: ../api
+      dockerfile: Dockerfile.prod
+    container_name: ${PDL_PROD_NAME:-pdl-prod}-api
+    restart: unless-stopped
+    environment:
+      PDL_MYSQL_DSN: ${PDL_MYSQL_DSN:?}
+      PDL_SERVICE_TOKEN: ${PDL_SERVICE_TOKEN:?}
+      PDL_JWT_SECRET: ${PDL_JWT_SECRET:?}
+      PDL_AI_INTERNAL_URL: http://ai:8000
+      PDL_MINIO_ENDPOINT: http://minio:9000
+      PDL_MINIO_ACCESS_KEY: ${PDL_MINIO_ACCESS_KEY:?}
+      PDL_MINIO_SECRET_KEY: ${PDL_MINIO_SECRET_KEY:?}
+      PDL_MINIO_BUCKET: ${PDL_MINIO_BUCKET:-pdl-knowledge}
+      PDL_UPLOAD_MAX_CONCURRENCY: ${PDL_UPLOAD_MAX_CONCURRENCY:-2}
+      GIN_MODE: release
+      GOVUEADMIN_TEST_CAPTCHA: ${GOVUEADMIN_TEST_CAPTCHA:-}
+    networks: [pdl]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      ai:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    deploy:
+      resources:
+        limits: {cpus: "0.20", memory: 256M}
+
+  web:
+    image: ${PDL_WEB_IMAGE:-pdl-knowledge-web:dev}
+    build:
+      context: ../web
+      dockerfile: Dockerfile.prod
+    container_name: ${PDL_PROD_NAME:-pdl-prod}-web
+    restart: unless-stopped
+    networks: [pdl]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    deploy:
+      resources:
+        limits: {cpus: "0.10", memory: 64M}
+
+  nginx:
+    image: nginx:1.29-alpine
+    container_name: ${PDL_PROD_NAME:-pdl-prod}-nginx
+    restart: unless-stopped
+    volumes:
+      - ./nginx-prod.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "${PDL_HTTP_BIND:-127.0.0.1}:${PDL_HTTP_PORT:-80}:80"
+    networks: [pdl]
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits: {cpus: "0.10", memory: 64M}
+
+volumes:
+  mysql-data:
+    name: ${PDL_PROD_NAME:-pdl-prod}-mysql-data
+  postgres-data:
+    name: ${PDL_PROD_NAME:-pdl-prod}-postgres-data
+  minio-data:
+    name: ${PDL_PROD_NAME:-pdl-prod}-minio-data
+
+networks:
+  pdl:
+    name: ${PDL_PROD_NAME:-pdl-prod}-network
+    driver: bridge

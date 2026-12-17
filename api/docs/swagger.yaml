@@ -1,0 +1,2675 @@
+definitions:
+  go-vue-admin_services_v1.SetRoleMenusReq:
+    properties:
+      menuIds:
+        items:
+          type: integer
+        type: array
+      roleId:
+        type: integer
+    required:
+    - menuIds
+    - roleId
+    type: object
+  models.DictDataItem:
+    properties:
+      dictLabel:
+        type: string
+      dictSort:
+        type: integer
+      dictValue:
+        type: string
+      tagType:
+        type: string
+    type: object
+  models.LoginLog:
+    properties:
+      browser:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: integer
+      ip:
+        type: string
+      location:
+        type: string
+      message:
+        type: string
+      os:
+        type: string
+      status:
+        type: integer
+      username:
+        type: string
+    type: object
+  models.OperationLog:
+    properties:
+      createdAt:
+        type: string
+      errorMessage:
+        type: string
+      id:
+        type: integer
+      ip:
+        type: string
+      method:
+        type: string
+      operationTime:
+        type: integer
+      path:
+        type: string
+      requestData:
+        type: string
+      responseData:
+        type: string
+      roleName:
+        type: string
+      status:
+        type: integer
+      userAgent:
+        type: string
+      userId:
+        type: integer
+      username:
+        type: string
+    type: object
+  models.SystemConfig:
+    properties:
+      builtIn:
+        type: boolean
+      configKey:
+        type: string
+      configName:
+        type: string
+      configValue:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: integer
+      remark:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.SystemConfigReq:
+    properties:
+      configKey:
+        maxLength: 128
+        type: string
+      configName:
+        maxLength: 128
+        type: string
+      configValue:
+        type: string
+      remark:
+        maxLength: 512
+        type: string
+    required:
+    - configName
+    - configValue
+    type: object
+  models.SystemConfigValueReq:
+    properties:
+      configValue:
+        type: string
+    required:
+    - configValue
+    type: object
+  models.SystemDictData:
+    properties:
+      builtIn:
+        type: boolean
+      createdAt:
+        type: string
+      dictLabel:
+        description: |-
+          (dict_type, dict_value) 复合唯一索引：应用层 checkValueUnique 提供友好错误提示，
+          数据库唯一约束兜底防并发/种子交错产生重复
+        type: string
+      dictSort:
+        type: integer
+      dictType:
+        type: string
+      dictValue:
+        type: string
+      id:
+        type: integer
+      remark:
+        type: string
+      status:
+        type: integer
+      tagType:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.SystemDictDataReq:
+    properties:
+      dictLabel:
+        maxLength: 128
+        type: string
+      dictSort:
+        type: integer
+      dictType:
+        maxLength: 128
+        type: string
+      dictValue:
+        maxLength: 128
+        type: string
+      remark:
+        maxLength: 512
+        type: string
+      status:
+        enum:
+        - 1
+        - 2
+        type: integer
+      tagType:
+        enum:
+        - success
+        - danger
+        - warning
+        - info
+        - primary
+        type: string
+    required:
+    - dictLabel
+    - dictType
+    - dictValue
+    type: object
+  models.SystemDictType:
+    properties:
+      builtIn:
+        type: boolean
+      createdAt:
+        type: string
+      dictName:
+        type: string
+      dictType:
+        type: string
+      id:
+        type: integer
+      remark:
+        type: string
+      status:
+        type: integer
+      updatedAt:
+        type: string
+    type: object
+  models.SystemDictTypeReq:
+    properties:
+      dictName:
+        maxLength: 128
+        type: string
+      dictType:
+        maxLength: 128
+        type: string
+      remark:
+        maxLength: 512
+        type: string
+      status:
+        enum:
+        - 1
+        - 2
+        type: integer
+    required:
+    - dictName
+    type: object
+  models.SystemLoginSession:
+    properties:
+      createdAt:
+        type: string
+      expiresAt:
+        type: string
+      id:
+        type: integer
+      ip:
+        type: string
+      jti:
+        type: string
+      loginTime:
+        type: string
+      updatedAt:
+        type: string
+      userAgent:
+        type: string
+      userId:
+        type: integer
+      username:
+        type: string
+    type: object
+  models.SystemMenu:
+    properties:
+      apiPath:
+        type: string
+      component:
+        type: string
+      createdAt:
+        type: string
+      icon:
+        type: string
+      id:
+        type: integer
+      menuName:
+        type: string
+      menuType:
+        type: integer
+      method:
+        type: string
+      parentId:
+        type: integer
+      path:
+        type: string
+      perm:
+        type: string
+      sort:
+        type: integer
+      status:
+        type: integer
+      updatedAt:
+        type: string
+      visible:
+        type: integer
+    type: object
+  models.SystemRole:
+    properties:
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      roleCode:
+        type: string
+      roleName:
+        type: string
+      sort:
+        type: integer
+      status:
+        type: integer
+      updatedAt:
+        type: string
+    type: object
+  models.SystemSetting:
+    properties:
+      createdAt:
+        type: string
+      enableLoginLog:
+        type: integer
+      enableOperationLog:
+        type: integer
+      id:
+        type: integer
+      updatedAt:
+        type: string
+    type: object
+  models.SystemUser:
+    properties:
+      avatar:
+        type: string
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      lastLoginAt:
+        type: string
+      lastLoginIp:
+        type: string
+      nickname:
+        type: string
+      perms:
+        description: 前端需要的按钮/接口权限标识数组
+        items:
+          type: string
+        type: array
+      phone:
+        type: string
+      role:
+        $ref: '#/definitions/models.SystemRole'
+      roleId:
+        type: integer
+      roles:
+        description: 前端需要的角色数组格式
+        items:
+          type: string
+        type: array
+      status:
+        type: integer
+      updatedAt:
+        type: string
+      username:
+        type: string
+    type: object
+  models.SystemUserBatchIDsReq:
+    properties:
+      ids:
+        items:
+          type: integer
+        minItems: 1
+        type: array
+    required:
+    - ids
+    type: object
+  models.SystemUserBatchStatusReq:
+    properties:
+      ids:
+        items:
+          type: integer
+        minItems: 1
+        type: array
+      status:
+        enum:
+        - 1
+        - 2
+        type: integer
+    required:
+    - ids
+    - status
+    type: object
+  models.SystemUserLoginReq:
+    properties:
+      captchaCode:
+        type: string
+      captchaId:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - captchaCode
+    - captchaId
+    - password
+    - username
+    type: object
+  models.SystemUserLoginRes:
+    properties:
+      expiresAt:
+        type: integer
+      refreshExpiresAt:
+        type: integer
+      refreshToken:
+        type: string
+      token:
+        type: string
+      userInfo:
+        $ref: '#/definitions/models.SystemUser'
+    type: object
+  models.SystemUserPasswordReq:
+    properties:
+      newPassword:
+        type: string
+      oldPassword:
+        type: string
+    required:
+    - newPassword
+    - oldPassword
+    type: object
+  models.SystemUserProfileReq:
+    properties:
+      avatar:
+        type: string
+      email:
+        type: string
+      nickname:
+        type: string
+      phone:
+        type: string
+    type: object
+  models.SystemUserReq:
+    properties:
+      email:
+        type: string
+      nickname:
+        type: string
+      password:
+        type: string
+      phone:
+        type: string
+      roleId:
+        type: integer
+      status:
+        type: integer
+      username:
+        type: string
+    required:
+    - password
+    - roleId
+    - username
+    type: object
+  models.SystemUserUpdateReq:
+    properties:
+      email:
+        type: string
+      id:
+        type: integer
+      nickname:
+        type: string
+      password:
+        type: string
+      phone:
+        type: string
+      roleId:
+        type: integer
+      status:
+        type: integer
+      username:
+        type: string
+    required:
+    - id
+    type: object
+  res.PageResult:
+    properties:
+      list: {}
+      page:
+        type: integer
+      pageSize:
+        type: integer
+      total:
+        type: integer
+    type: object
+  res.Response:
+    properties:
+      code:
+        type: integer
+      data: {}
+      message:
+        type: string
+    type: object
+  v1.BatchDeleteLogsReq:
+    properties:
+      ids:
+        items:
+          type: integer
+        minItems: 1
+        type: array
+    required:
+    - ids
+    type: object
+  v1.CreateMenuReq:
+    properties:
+      apiPath:
+        type: string
+      component:
+        type: string
+      icon:
+        type: string
+      menuName:
+        type: string
+      menuType:
+        enum:
+        - 1
+        - 2
+        - 3
+        type: integer
+      method:
+        enum:
+        - GET
+        - POST
+        - PUT
+        - DELETE
+        type: string
+      parentId:
+        type: integer
+      path:
+        type: string
+      perm:
+        type: string
+      sort:
+        type: integer
+      status:
+        type: integer
+      visible:
+        enum:
+        - 1
+        - 2
+        type: integer
+    required:
+    - menuName
+    - menuType
+    type: object
+  v1.CreateRoleReq:
+    properties:
+      description:
+        type: string
+      roleCode:
+        type: string
+      roleName:
+        type: string
+      sort:
+        type: integer
+      status:
+        type: integer
+    required:
+    - roleCode
+    - roleName
+    type: object
+  v1.DBPoolInfo:
+    properties:
+      idle:
+        description: 空闲连接数
+        type: integer
+      inUse:
+        description: 使用中的连接数
+        type: integer
+      maxOpen:
+        description: 最大打开连接数上限（0=无限制）
+        type: integer
+      openConnections:
+        description: 当前打开的连接数
+        type: integer
+      waitCount:
+        description: 累计等待连接的请求数
+        type: integer
+    type: object
+  v1.DiskInfo:
+    properties:
+      device:
+        description: 设备名
+        type: string
+      fsType:
+        description: 文件系统类型
+        type: string
+      mountPoint:
+        description: 挂载点
+        type: string
+      totalMB:
+        description: 总量 MB
+        type: integer
+      usedMB:
+        description: 已用 MB
+        type: integer
+      usedPercent:
+        description: 占用 %
+        type: number
+    type: object
+  v1.GoRuntimeInfo:
+    properties:
+      heapAllocMB:
+        description: 堆已分配 MB
+        type: integer
+      heapSysMB:
+        description: 堆向操作系统申请的总量 MB
+        type: integer
+      maxProcs:
+        description: GOMAXPROCS
+        type: integer
+      numGC:
+        description: GC 累计次数
+        type: integer
+      pauseTotalMs:
+        description: GC 累计暂停毫秒
+        type: integer
+    type: object
+  v1.ProcessInfo:
+    properties:
+      openFDs:
+        description: 打开文件数（仅 Linux，其他平台/失败为 0）
+        type: integer
+      pid:
+        description: 进程号
+        type: integer
+      rssMB:
+        description: 常驻内存 MB
+        type: integer
+      threads:
+        description: 线程数（runtime 不暴露线程数，由进程信息提供）
+        type: integer
+    type: object
+  v1.ServerMonitorInfo:
+    properties:
+      bootTime:
+        description: 进程启动时间（Unix 秒）
+        type: integer
+      cpuCores:
+        description: CPU 逻辑核数
+        type: integer
+      cpuPercent:
+        description: CPU 总占用 %
+        type: number
+      dbPool:
+        allOf:
+        - $ref: '#/definitions/v1.DBPoolInfo'
+        description: 数据库连接池
+      diskPercent:
+        description: 系统盘占用 %
+        type: number
+      diskTotal:
+        description: 系统盘总量 MB（单盘字段保留兼容，多盘见 disks）
+        type: integer
+      diskUsed:
+        description: 系统盘已用 MB
+        type: integer
+      disks:
+        description: 多挂载点磁盘列表（可为空数组，不为 null）
+        items:
+          $ref: '#/definitions/v1.DiskInfo'
+        type: array
+      goRuntime:
+        allOf:
+        - $ref: '#/definitions/v1.GoRuntimeInfo'
+        description: Go 运行时
+      goVersion:
+        description: Go 运行时版本
+        type: string
+      goroutines:
+        description: 当前 goroutine 数
+        type: integer
+      hostName:
+        description: 主机名
+        type: string
+      load1:
+        description: 1 分钟负载均值（Windows 不支持恒为 0）
+        type: number
+      load5:
+        description: 5 分钟负载均值
+        type: number
+      load15:
+        description: 15 分钟负载均值
+        type: number
+      memPercent:
+        description: 内存占用 %
+        type: number
+      memTotal:
+        description: 内存总量 MB
+        type: integer
+      memUsed:
+        description: 内存已用 MB
+        type: integer
+      netBytesRecvMB:
+        description: 网络累计接收 MB（开机至今，非速率）
+        type: integer
+      netBytesSentMB:
+        description: 网络累计发送 MB（开机至今，非速率）
+        type: integer
+      os:
+        description: 操作系统
+        type: string
+      process:
+        allOf:
+        - $ref: '#/definitions/v1.ProcessInfo'
+        description: 当前进程
+      uptimeSeconds:
+        description: 进程运行时长（秒）
+        type: integer
+    type: object
+  v1.UpdateMenuReq:
+    properties:
+      apiPath:
+        type: string
+      component:
+        type: string
+      icon:
+        type: string
+      id:
+        type: integer
+      menuName:
+        type: string
+      menuType:
+        enum:
+        - 1
+        - 2
+        - 3
+        type: integer
+      method:
+        enum:
+        - GET
+        - POST
+        - PUT
+        - DELETE
+        type: string
+      parentId:
+        type: integer
+      path:
+        type: string
+      perm:
+        type: string
+      sort:
+        type: integer
+      status:
+        type: integer
+      visible:
+        enum:
+        - 1
+        - 2
+        type: integer
+    required:
+    - id
+    - menuName
+    - menuType
+    type: object
+  v1.UpdateRoleReq:
+    properties:
+      description:
+        type: string
+      id:
+        type: integer
+      roleName:
+        type: string
+      sort:
+        type: integer
+      status:
+        type: integer
+    required:
+    - id
+    - roleName
+    type: object
+  v1.UpdateSettingReq:
+    properties:
+      enableLoginLog:
+        enum:
+        - 1
+        - 2
+        type: integer
+      enableOperationLog:
+        enum:
+        - 1
+        - 2
+        type: integer
+    type: object
+info:
+  contact:
+    name: Liukers
+    url: https://github.com/liukers/pdl-knowledge
+  description: PDL Knowledge 私有化知识库问答 API：权限隔离、文档索引、检索问答、真实引用和评测。
+  license:
+    name: MulanPSL-2.0
+    url: https://github.com/liukers/pdl-knowledge/blob/main/LICENSE
+  title: PDL Knowledge API
+  version: 1.0.0
+paths:
+  /api/v1/system/captcha:
+    get:
+      description: 获取图片验证码，返回验证码ID和base64图片
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  additionalProperties:
+                    type: string
+                  type: object
+              type: object
+      summary: 获取验证码
+      tags:
+      - 系统管理-认证
+  /api/v1/system/configs:
+    get:
+      description: 分页查询参数配置，keyword 模糊匹配配置键/名称
+      parameters:
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量，默认10，最大100
+        in: query
+        name: pageSize
+        type: integer
+      - description: 关键词（配置键/名称）
+        in: query
+        name: keyword
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/res.PageResult'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/models.SystemConfig'
+                        type: array
+                    type: object
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取参数配置列表
+      tags:
+      - 系统管理-参数配置
+    post:
+      consumes:
+      - application/json
+      description: 新增键值对配置（键由字母、数字、点号分段组成，唯一）
+      parameters:
+      - description: 配置数据
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemConfigReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误/键已存在
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 新增参数配置
+      tags:
+      - 系统管理-参数配置
+  /api/v1/system/configs/{id}:
+    delete:
+      description: 删除指定配置（内置配置不允许删除）
+      parameters:
+      - description: 配置ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 内置配置不允许删除
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 配置不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除参数配置
+      tags:
+      - 系统管理-参数配置
+    put:
+      consumes:
+      - application/json
+      description: 更新配置值/名称/备注；内置键不允许修改键名
+      parameters:
+      - description: 配置ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 配置数据
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemConfigReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误/内置键改键名
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 配置不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新参数配置
+      tags:
+      - 系统管理-参数配置
+  /api/v1/system/configs/key/{key}:
+    get:
+      description: 按配置键查询配置值（认证用户即可，供前端任意页面读取运行时配置）
+      parameters:
+      - description: 配置键（如 sys.log.operation）
+        in: path
+        name: key
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功，data={configKey, configValue}
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  additionalProperties:
+                    type: string
+                  type: object
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 配置不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 按键查询配置
+      tags:
+      - 系统管理-参数配置
+    put:
+      consumes:
+      - application/json
+      description: 按配置键更新配置值（可视化设置表单用；键不存在报业务错误，不自动创建）
+      parameters:
+      - description: 配置键（如 sys.login.maxRetry）
+        in: path
+        name: key
+        required: true
+        type: string
+      - description: 配置值
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemConfigValueReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误/配置键不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 按键更新配置值
+      tags:
+      - 系统管理-参数配置
+  /api/v1/system/configs/values:
+    get:
+      description: 按逗号分隔的键列表批量读取配置值（仅限 sys. 前缀键，缺失的键跳过不报错），供可视化设置表单一次拉取
+      parameters:
+      - description: 配置键列表，逗号分隔（如 sys.login.maxRetry,sys.login.lockMinutes）
+        in: query
+        name: keys
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功，data=[{configKey, configValue}]
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  items:
+                    additionalProperties:
+                      type: string
+                    type: object
+                  type: array
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 批量按键读取配置
+      tags:
+      - 系统管理-参数配置
+  /api/v1/system/dict-data:
+    get:
+      description: 查询某类型的全部数据项（管理用，含禁用项，按 sort 排序）
+      parameters:
+      - description: 类型编码
+        in: query
+        name: dictType
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.SystemDictData'
+                  type: array
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取字典数据项
+      tags:
+      - 系统管理-数据字典
+    post:
+      consumes:
+      - application/json
+      description: 新增数据项（类型必须存在，同类型内键值唯一）
+      parameters:
+      - description: 数据项
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemDictDataReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误/键值已存在/类型不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 新增字典数据项
+      tags:
+      - 系统管理-数据字典
+  /api/v1/system/dict-data/{id}:
+    delete:
+      description: 删除数据项（内置项不允许删除）
+      parameters:
+      - description: 数据项ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 内置项不允许删除
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 数据项不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除字典数据项
+      tags:
+      - 系统管理-数据字典
+    put:
+      consumes:
+      - application/json
+      description: 更新数据项（内置项不允许修改键值；不允许移动到其他类型）
+      parameters:
+      - description: 数据项ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 数据项
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemDictDataReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误/内置禁改键值
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 数据项不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新字典数据项
+      tags:
+      - 系统管理-数据字典
+  /api/v1/system/dict-types:
+    get:
+      description: 分页查询字典类型，keyword 模糊匹配名称/编码
+      parameters:
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量，默认10，最大100
+        in: query
+        name: pageSize
+        type: integer
+      - description: 关键词（字典名称/类型编码）
+        in: query
+        name: keyword
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/res.PageResult'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/models.SystemDictType'
+                        type: array
+                    type: object
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取字典类型列表
+      tags:
+      - 系统管理-数据字典
+    post:
+      consumes:
+      - application/json
+      description: 新增字典类型（编码以小写字母开头，只含小写字母/数字/下划线，唯一）
+      parameters:
+      - description: 字典类型
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemDictTypeReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误/编码已存在
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 新增字典类型
+      tags:
+      - 系统管理-数据字典
+  /api/v1/system/dict-types/{id}:
+    delete:
+      description: 删除字典类型及其全部数据项（内置字典不允许删除）
+      parameters:
+      - description: 类型ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 内置字典不允许删除
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 类型不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除字典类型
+      tags:
+      - 系统管理-数据字典
+    put:
+      consumes:
+      - application/json
+      description: 更新字典类型（内置字典不允许修改类型编码；改编码会级联更新其数据项）
+      parameters:
+      - description: 类型ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 字典类型
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemDictTypeReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误/内置禁改编码
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 类型不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新字典类型
+      tags:
+      - 系统管理-数据字典
+  /api/v1/system/dicts/{type}:
+    get:
+      description: 查询某类型的启用数据项（按 sort 排序），供前端任意页面渲染枚举；类型不存在/被禁用返回空数组
+      parameters:
+      - description: 类型编码（如 sys_user_status）
+        in: path
+        name: type
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.DictDataItem'
+                  type: array
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 运行时查询字典
+      tags:
+      - 系统管理-数据字典
+  /api/v1/system/login:
+    post:
+      consumes:
+      - application/json
+      description: 用户登录接口，需要验证码，返回双Token（短期accessToken + 长期refreshToken）
+      parameters:
+      - description: 登录参数（含验证码）
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemUserLoginReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 登录成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.SystemUserLoginRes'
+              type: object
+        "400":
+          description: 请求参数错误/验证码错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 登录失败，用户名或密码错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "423":
+          description: 账户已被锁定
+          schema:
+            $ref: '#/definitions/res.Response'
+      summary: 用户登录
+      tags:
+      - 系统管理-认证
+  /api/v1/system/login-logs:
+    delete:
+      description: 按保留天数清理登录日志（默认保留天数取参数配置 sys.log.retentionDays，days=0时清空所有）
+      parameters:
+      - description: 保留最近多少天的日志，默认取参数配置 sys.log.retentionDays
+        in: query
+        name: days
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 清空成功
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 清空登录日志
+      tags:
+      - 系统管理-日志
+    get:
+      description: 分页获取登录日志，支持按用户名、状态、时间筛选
+      parameters:
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量，默认10，最大100
+        in: query
+        name: pageSize
+        type: integer
+      - description: 用户名
+        in: query
+        name: username
+        type: string
+      - description: 状态：1成功 2失败
+        in: query
+        name: status
+        type: integer
+      - description: 开始时间（格式：2006-01-02）
+        in: query
+        name: startTime
+        type: string
+      - description: 结束时间（格式：2006-01-02）
+        in: query
+        name: endTime
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/res.PageResult'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/models.LoginLog'
+                        type: array
+                    type: object
+              type: object
+      security:
+      - BearerAuth: []
+      summary: 获取登录日志列表
+      tags:
+      - 系统管理-日志
+  /api/v1/system/login-logs/{id}:
+    delete:
+      description: 根据ID删除登录日志
+      parameters:
+      - description: 日志ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除登录日志
+      tags:
+      - 系统管理-日志
+  /api/v1/system/login-logs/batch:
+    delete:
+      consumes:
+      - application/json
+      description: 按ID列表批量删除登录日志（全部存在才执行，任一缺失整体不删）
+      parameters:
+      - description: 日志ID列表
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/v1.BatchDeleteLogsReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 批量删除登录日志
+      tags:
+      - 系统管理-日志
+  /api/v1/system/logout:
+    post:
+      consumes:
+      - application/json
+      description: 用户登出，accessToken 与 refreshToken 均被加入黑名单（refreshToken 经 X-Refresh-Token
+        头携带）
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 登出成功
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 用户登出
+      tags:
+      - 系统管理-认证
+  /api/v1/system/menus:
+    get:
+      description: 获取所有菜单列表（扁平结构）
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.SystemMenu'
+                  type: array
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取菜单列表
+      tags:
+      - 系统管理-菜单
+    post:
+      consumes:
+      - application/json
+      description: 创建新菜单
+      parameters:
+      - description: 菜单数据
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/v1.CreateMenuReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功，返回菜单ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  type: integer
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建菜单
+      tags:
+      - 系统管理-菜单
+  /api/v1/system/menus/{id}:
+    delete:
+      description: 根据ID删除菜单（有子菜单时无法删除）
+      parameters:
+      - description: 菜单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 该菜单下存在子菜单，无法删除
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除菜单
+      tags:
+      - 系统管理-菜单
+    put:
+      consumes:
+      - application/json
+      description: 更新菜单信息
+      parameters:
+      - description: 菜单数据
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/v1.UpdateMenuReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新菜单
+      tags:
+      - 系统管理-菜单
+  /api/v1/system/menus/tree:
+    get:
+      description: 获取菜单树形结构（层级结构）
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  items:
+                    additionalProperties: true
+                    type: object
+                  type: array
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取菜单树
+      tags:
+      - 系统管理-菜单
+  /api/v1/system/monitor/server:
+    get:
+      description: CPU/内存/磁盘(单盘+多挂载点)/负载/网络IO/Go运行时/DB连接池/进程信息；单项采集失败降级为 0，接口不 500
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/v1.ServerMonitorInfo'
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取服务器监控信息
+      tags:
+      - 系统管理-服务监控
+  /api/v1/system/online-users:
+    get:
+      description: 分页查询有效登录会话（未过期），包含用户、IP、UA、登录时间
+      parameters:
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量，默认10，最大100
+        in: query
+        name: pageSize
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/res.PageResult'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/models.SystemLoginSession'
+                        type: array
+                    type: object
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取在线用户列表
+      tags:
+      - 系统管理-在线用户
+  /api/v1/system/online-users/{id}:
+    delete:
+      description: 删除该用户的全部登录会话并递增其密码版本号，使其所有 token 立即失效（多端同时下线）；最后一个超级管理员不可被踢
+      parameters:
+      - description: 会话ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 已强制下线
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 会话不存在或已下线
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 强制用户下线
+      tags:
+      - 系统管理-在线用户
+  /api/v1/system/operation-logs:
+    delete:
+      description: 按保留天数清理操作日志（默认保留天数取参数配置 sys.log.retentionDays，days=0时清空所有）
+      parameters:
+      - description: 保留最近多少天的日志，默认取参数配置 sys.log.retentionDays
+        in: query
+        name: days
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 清空成功
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 清空操作日志
+      tags:
+      - 系统管理-日志
+    get:
+      description: 分页获取操作日志，支持按用户、状态、时间筛选
+      parameters:
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量，默认10，最大100
+        in: query
+        name: pageSize
+        type: integer
+      - description: 用户名
+        in: query
+        name: username
+        type: string
+      - description: 状态：1成功 2失败
+        in: query
+        name: status
+        type: integer
+      - description: 开始时间（格式：2006-01-02）
+        in: query
+        name: startTime
+        type: string
+      - description: 结束时间（格式：2006-01-02）
+        in: query
+        name: endTime
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/res.PageResult'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/models.OperationLog'
+                        type: array
+                    type: object
+              type: object
+      security:
+      - BearerAuth: []
+      summary: 获取操作日志列表
+      tags:
+      - 系统管理-日志
+  /api/v1/system/operation-logs/{id}:
+    delete:
+      description: 根据ID删除操作日志
+      parameters:
+      - description: 日志ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除操作日志
+      tags:
+      - 系统管理-日志
+  /api/v1/system/operation-logs/batch:
+    delete:
+      consumes:
+      - application/json
+      description: 按ID列表批量删除操作日志（全部存在才执行，任一缺失整体不删）
+      parameters:
+      - description: 日志ID列表
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/v1.BatchDeleteLogsReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 批量删除操作日志
+      tags:
+      - 系统管理-日志
+  /api/v1/system/refresh-token:
+    post:
+      consumes:
+      - application/json
+      description: 使用 refreshToken 换取新的 accessToken/refreshToken。refreshToken 必须有效且未被注销。
+      parameters:
+      - description: Bearer refreshToken
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 刷新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.SystemUserLoginRes'
+              type: object
+        "401":
+          description: token无效或已过期/已被注销/用户已禁用
+          schema:
+            $ref: '#/definitions/res.Response'
+      summary: 刷新Token
+      tags:
+      - 系统管理-认证
+  /api/v1/system/roles:
+    get:
+      description: 分页获取角色列表，支持关键词搜索
+      parameters:
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量，默认10，最大100
+        in: query
+        name: pageSize
+        type: integer
+      - description: 关键词（角色名称/角色代码）
+        in: query
+        name: keyword
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/res.PageResult'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/models.SystemRole'
+                        type: array
+                    type: object
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取角色列表
+      tags:
+      - 系统管理-角色
+    post:
+      consumes:
+      - application/json
+      description: 创建新角色，角色代码不能重复
+      parameters:
+      - description: 角色数据
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/v1.CreateRoleReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功，返回角色ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  type: integer
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建角色
+      tags:
+      - 系统管理-角色
+  /api/v1/system/roles/{id}:
+    delete:
+      description: 根据ID删除角色（有关联用户时无法删除，系统保留角色无法删除）
+      parameters:
+      - description: 角色ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 该角色下存在用户，无法删除/系统保留角色无法删除
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除角色
+      tags:
+      - 系统管理-角色
+    get:
+      description: 根据ID获取角色详细信息
+      parameters:
+      - description: 角色ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.SystemRole'
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 角色不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取角色详情
+      tags:
+      - 系统管理-角色
+    put:
+      consumes:
+      - application/json
+      description: 更新角色信息（角色代码不能修改）
+      parameters:
+      - description: 角色ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 角色数据
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/v1.UpdateRoleReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新角色
+      tags:
+      - 系统管理-角色
+  /api/v1/system/roles/{id}/menus:
+    get:
+      description: 获取指定角色关联的菜单ID列表
+      parameters:
+      - description: 角色ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  items:
+                    type: integer
+                  type: array
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取角色的菜单权限
+      tags:
+      - 系统管理-角色
+    put:
+      consumes:
+      - application/json
+      description: 为角色分配菜单权限
+      parameters:
+      - description: 权限数据
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/go-vue-admin_services_v1.SetRoleMenusReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 设置成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 设置角色的菜单权限
+      tags:
+      - 系统管理-角色
+  /api/v1/system/roles/options:
+    get:
+      description: 获取角色选项列表（排除超级管理员，用于下拉选择）
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.SystemRole'
+                  type: array
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取角色选项列表
+      tags:
+      - 系统管理-角色
+  /api/v1/system/routes:
+    get:
+      description: 获取当前登录用户的动态路由菜单
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  items:
+                    additionalProperties: true
+                    type: object
+                  type: array
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取动态路由
+      tags:
+      - 系统管理-认证
+  /api/v1/system/settings:
+    get:
+      description: 获取系统设置信息（操作日志、登录日志开关状态）
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.SystemSetting'
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取系统设置
+      tags:
+      - 系统管理-系统设置
+    put:
+      consumes:
+      - application/json
+      description: 更新系统设置（开启/关闭操作日志、登录日志）
+      parameters:
+      - description: 设置信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/v1.UpdateSettingReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新系统设置
+      tags:
+      - 系统管理-系统设置
+  /api/v1/system/upload:
+    post:
+      consumes:
+      - multipart/form-data
+      description: 上传单个图片文件（jpg/jpeg/png/webp，最大2MB），返回可访问的 URL；文件名使用 UUID 不可枚举
+      parameters:
+      - description: 图片文件
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 上传成功，data.url 为访问路径
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  additionalProperties:
+                    type: string
+                  type: object
+              type: object
+        "400":
+          description: 文件类型不允许/大小超限
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 上传文件
+      tags:
+      - 系统管理-上传
+  /api/v1/system/users:
+    get:
+      description: 分页获取系统用户列表，支持关键词搜索和状态筛选
+      parameters:
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量，默认10，最大100
+        in: query
+        name: pageSize
+        type: integer
+      - description: 关键词（用户名/昵称/手机号）
+        in: query
+        name: keyword
+        type: string
+      - description: 状态：1启用 2禁用
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/res.PageResult'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/models.SystemUser'
+                        type: array
+                    type: object
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取用户列表
+      tags:
+      - 系统管理-用户
+    post:
+      consumes:
+      - application/json
+      description: 创建新用户，用户名不能重复
+      parameters:
+      - description: 用户数据
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemUserReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功，返回用户ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  type: integer
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建用户
+      tags:
+      - 系统管理-用户
+  /api/v1/system/users/{id}:
+    delete:
+      description: 根据ID删除用户（物理删除）
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 用户不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除用户
+      tags:
+      - 系统管理-用户
+    put:
+      consumes:
+      - application/json
+      description: 更新用户信息，用户名不能与其他用户重复。管理员可通过此接口修改密码（传入 password 字段）。
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 用户数据
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemUserUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 用户不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新用户
+      tags:
+      - 系统管理-用户
+  /api/v1/system/users/{id}/unlock:
+    put:
+      description: 清零指定用户的连续登录失败计数与锁定状态（管理员解锁被锁定的账户）
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 解锁成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+        "404":
+          description: 用户不存在
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 解锁用户账户
+      tags:
+      - 系统管理-用户
+  /api/v1/system/users/batch:
+    delete:
+      consumes:
+      - application/json
+      description: 批量软删除用户（全部校验通过才执行，任一失败整体不删）；禁止删除内置管理员(id=1)、当前登录用户与超级管理员
+      parameters:
+      - description: 用户ID列表
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemUserBatchIDsReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 批量删除用户
+      tags:
+      - 系统管理-用户
+  /api/v1/system/users/batch-status:
+    put:
+      consumes:
+      - application/json
+      description: 批量修改用户状态（全部校验通过才执行）；禁用场景禁止操作内置管理员(id=1)与当前登录用户
+      parameters:
+      - description: 用户ID列表与目标状态
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemUserBatchStatusReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 操作成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 批量启用/禁用用户
+      tags:
+      - 系统管理-用户
+  /api/v1/system/users/info:
+    get:
+      description: 获取当前登录用户的详细信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/res.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.SystemUser'
+              type: object
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取当前用户信息
+      tags:
+      - 系统管理-认证
+  /api/v1/system/users/password:
+    put:
+      consumes:
+      - application/json
+      description: 当前登录用户修改自己的密码，需要验证原密码
+      parameters:
+      - description: 密码数据
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemUserPasswordReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 修改成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期/原密码错误
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 修改当前用户密码
+      tags:
+      - 系统管理-用户
+  /api/v1/system/users/profile:
+    put:
+      consumes:
+      - application/json
+      description: 当前登录用户更新自己的个人信息（昵称、头像、手机号、邮箱）
+      parameters:
+      - description: 个人信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/models.SystemUserProfileReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            $ref: '#/definitions/res.Response'
+        "401":
+          description: 未登录或token过期
+          schema:
+            $ref: '#/definitions/res.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新当前用户信息
+      tags:
+      - 系统管理-用户
+securityDefinitions:
+  BearerAuth:
+    description: 输入格式：Bearer {accessToken}
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

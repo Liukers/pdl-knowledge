@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "candidate": "recall-v1",
+  "base_candidate_source_commit": "snapshot",
+  "evaluation_code_commit": "snapshot",
+  "acceptance_code_commit": "snapshot",
+  "image_digests": {
+    "ai": "sha256:762aa76ef8ed6e62ba0b44dc2e5d903984c7fa6425faa6896d857eb52e669688",
+    "api": "sha256:b4fd2d144c0c7c32014f7ef5e8de9a9d07de4ca6f2f30a553922f960e6d82540",
+    "web": "sha256:b55cb76cfd31659567a42b3136bf6845bf2c7f6397b9a8f0e2ea99ea632c89c4"
+  },
+  "alembic_revision": "20261205_0015",
+  "parameter_changes": [],
+  "changed_fields": [],
+  "new_candidate_required": false,
+  "tuning_required": false,
+  "baseline": {
+    "avg_first_token_latency_ms": 522.3333333333334,
+    "avg_latency_ms": 493.2,
+    "citation_mapping_rate": 1,
+    "completion_tokens": 64,
+    "embedding_tokens": 205,
+    "prompt_tokens": 8803,
+    "recall_at_5": 0.95,
+    "rejection_rate": 1
+  },
+  "current_tuning_metrics": {
+    "avg_first_token_latency_ms": 561.3333333333334,
+    "avg_latency_ms": 551.5,
+    "citation_mapping_rate": 1,
+    "completion_tokens": 59,
+    "embedding_tokens": 205,
+    "prompt_tokens": 8802,
+    "recall_at_5": 0.95,
+    "rejection_rate": 1
+  },
+  "comparison_to_baseline": {
+    "recall_at_5": 0.0,
+    "rejection_rate": 0,
+    "citation_mapping_rate": 0
+  },
+  "sets": [
+    {
+      "role": "frozen_tuning_set",
+      "case_count": 30,
+      "answerable_count": 20,
+      "unanswerable_count": 10,
+      "document_content_sha256": "480bb321d7eb50d49278489b9a7f581b91db5138a98a1fe11af7fd97cece3639",
+      "golden_raw_sha256": "8ded40643d548094d3968bbe9f21fcfbf76c16909cfa60ff8bda0333f13b3c98",
+      "golden_canonical_sha256": "42233dd248a4ffed90f8217390bb589747d8813a24a0d83f3d7565a08d2c5278",
+      "recall_at_5": 0.95,
+      "recall_at_5_percent": 95.0,
+      "failed_question_count": 1,
+      "failed_questions": [
+        {
+          "case_id": "gold-018",
+          "question": "联系制度的具体规定是什么？",
+          "expected_chunk_ids": [
+            "a5bf7b87-c868-5239-908d-64a759ae8d5a"
+          ],
+          "actual_top5_chunk_ids": [
+            "0819b800-69f5-505b-b62a-9cd20d7ef01a",
+            "77702058-2d42-53d6-b1b6-3acdec495914",
+            "68430948-c91c-58b8-8035-32f0f1e899b0",
+            "72512c64-f397-5142-9adb-43c861845a70",
+            "2c545997-9016-52db-9914-fc138f73b822"
+          ],
+          "outcome": "no_evidence",
+          "error": null
+        }
+      ],
+      "config_snapshot_sha256": "5d73f4f580c0751722df1a3958a182708a6f374262923c50746a2cc8c3fa0e7f",
+      "used_for_tuning": false
+    },
+    {
+      "role": "independent_review_set",
+      "case_count": 30,
+      "answerable_count": 20,
+      "unanswerable_count": 10,
+      "document_content_sha256": "5fd3fe636ebd825574884891cadfc0468da05a7983d4a877830ed9e6fa4324e0",
+      "golden_raw_sha256": "4d21e0eb7548f282cb384f00ec72790c29124b0b85913a3d728ace9ae9e5ea0a",
+      "golden_canonical_sha256": "e320e7b1957c0a99424622e80abb3645bd4f89fe8290a66d8ebba52ef5167fa6",
+      "recall_at_5": 1.0,
+      "recall_at_5_percent": 100.0,
+      "failed_question_count": 0,
+      "failed_questions": [],
+      "config_snapshot_sha256": "5d73f4f580c0751722df1a3958a182708a6f374262923c50746a2cc8c3fa0e7f",
+      "used_for_tuning": false
+    }
+  ],
+  "independent_review_used_for_tuning": false,
+  "all_failed_questions_include_expected_and_actual_top5": true,
+  "threshold": 0.85
+}

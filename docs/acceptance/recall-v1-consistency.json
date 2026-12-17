@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "candidate": "recall-v1",
+  "source_commit": "bb963097f8e98dd2310af6487e3e36b2c1b653c0",
+  "evaluation_code_commit": "bb963097f8e98dd2310af6487e3e36b2c1b653c0",
+  "image_digests": {
+    "ai": "sha256:0a5e7737df1267b74c0a39a999a060240694cd0b9ed31ca649d0758a2b00da96",
+    "api": "sha256:57518901a7d40a9fd0e803ccaa254e82c3a8254a8e2498884d9acd011f2236ec",
+    "web": "sha256:a102cadfe19259480631cff6ecff6c39a3876ccf3f2852d8293da55bacc36caa"
+  },
+  "alembic_revision": "20261205_0015",
+  "document_content_sha256": "480bb321d7eb50d49278489b9a7f581b91db5138a98a1fe11af7fd97cece3639",
+  "golden_canonical_sha256": "42233dd248a4ffed90f8217390bb589747d8813a24a0d83f3d7565a08d2c5278",
+  "stable_rebinding_count": 30,
+  "stable_rebinding_sha256": "bb14d79fb8ee2cb32defaffc15c242fcf42f80cfab5bee11aa43c70cdd8169e5",
+  "provider_request_params_match": true,
+  "two_runs_config_match": true,
+  "two_runs_dataset_hash_match": true,
+  "two_runs_top_chunks_match": true,
+  "config_snapshot_sha256": "5d73f4f580c0751722df1a3958a182708a6f374262923c50746a2cc8c3fa0e7f",
+  "runs": [
+    {
+      "status": "done",
+      "completed_cases": 30,
+      "failed_cases": 0,
+      "metrics": {
+        "avg_first_token_latency_ms": 636.3333333333334,
+        "avg_latency_ms": 556.5,
+        "citation_mapping_rate": 1,
+        "completion_tokens": 64,
+        "embedding_tokens": 205,
+        "prompt_tokens": 8803,
+        "recall_at_5": 0.95,
+        "rejection_rate": 1
+      }
+    },
+    {
+      "status": "done",
+      "completed_cases": 30,
+      "failed_cases": 0,
+      "metrics": {
+        "avg_first_token_latency_ms": 522.3333333333334,
+        "avg_latency_ms": 493.2,
+        "citation_mapping_rate": 1,
+        "completion_tokens": 64,
+        "embedding_tokens": 205,
+        "prompt_tokens": 8803,
+        "recall_at_5": 0.95,
+        "rejection_rate": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+:root {
+  --pdl-white: #ffffff;
+  --pdl-neutral-50: #fafafa;
+  --pdl-neutral-100: #f5f5f5;
+  --pdl-neutral-200: #e5e5e5;
+  --pdl-neutral-300: #d4d4d4;
+  --pdl-neutral-400: #a3a3a3;
+  --pdl-neutral-500: #737373;
+  --pdl-neutral-700: #404040;
+  --pdl-neutral-900: #262626;
+  --pdl-neutral-950: #171717;
+  --pdl-success: #16794c;
+  --pdl-warning: #925400;
+  --pdl-error: #b42318;
+  --pdl-info: #315f86;
+  --pdl-bg-page: var(--pdl-neutral-50);
+  --pdl-bg-surface: var(--pdl-white);
+  --pdl-bg-subtle: var(--pdl-neutral-100);
+  --pdl-border: var(--pdl-neutral-200);
+  --pdl-border-strong: var(--pdl-neutral-300);
+  --pdl-text: var(--pdl-neutral-900);
+  --pdl-text-secondary: var(--pdl-neutral-500);
+  --pdl-focus: var(--pdl-neutral-950);
+  --pdl-primary: var(--pdl-neutral-950);
+  --pdl-primary-hover: var(--pdl-neutral-700);
+  --pdl-primary-contrast: var(--pdl-white);
+  --pdl-primary-disabled-bg: var(--pdl-neutral-300);
+  --pdl-primary-disabled-text: var(--pdl-neutral-500);
+  --pdl-font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  --pdl-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --el-color-primary: var(--pdl-primary);
+  --el-color-primary-light-3: var(--pdl-neutral-700);
+  --el-color-primary-light-5: var(--pdl-neutral-500);
+  --el-color-primary-light-7: var(--pdl-neutral-300);
+  --el-color-primary-light-8: var(--pdl-neutral-200);
+  --el-color-primary-light-9: var(--pdl-neutral-100);
+  --el-color-primary-dark-2: var(--pdl-neutral-950);
+  --el-color-success: var(--pdl-success);
+  --el-color-warning: var(--pdl-warning);
+  --el-color-danger: var(--pdl-error);
+  --el-color-error: var(--pdl-error);
+  --el-color-info: var(--pdl-info);
+  --el-text-color-primary: var(--pdl-text);
+  --el-text-color-regular: var(--pdl-text);
+  --el-text-color-secondary: var(--pdl-text-secondary);
+  --el-text-color-placeholder: var(--pdl-neutral-500);
+  --el-text-color-disabled: var(--pdl-neutral-400);
+  --el-bg-color: var(--pdl-bg-surface);
+  --el-bg-color-page: var(--pdl-bg-page);
+  --el-fill-color-blank: var(--pdl-bg-surface);
+  --el-fill-color-light: var(--pdl-bg-subtle);
+  --el-border-color: var(--pdl-border);
+  --el-border-color-light: var(--pdl-border);
+  --el-border-color-lighter: var(--pdl-border);
+  --el-border-color-hover: var(--pdl-border-strong);
+  --el-font-size-base: 14px;
+  --el-component-size: 36px;
+  --el-component-size-small: 32px;
+  --el-component-size-large: 40px;
+  --el-border-radius-base: 6px;
+  --el-border-radius-small: 3px;
+  --el-border-radius-round: 8px;
+  --el-border-color-focus: var(--pdl-focus);
+}
+
+html.dark {
+  color-scheme: dark;
+  --pdl-bg-page: #101011;
+  --pdl-bg-surface: #181819;
+  --pdl-bg-subtle: #262627;
+  --pdl-border: #343436;
+  --pdl-border-strong: #525254;
+  --pdl-text: #f5f5f5;
+  --pdl-text-secondary: #a3a3a3;
+  --pdl-focus: #fafafa;
+  --pdl-primary: #f5f5f5;
+  --pdl-primary-hover: #d4d4d4;
+  --pdl-primary-contrast: #171717;
+  --pdl-primary-disabled-bg: #262627;
+  --pdl-primary-disabled-text: #a3a3a3;
+  --pdl-success: #4ade80;
+  --pdl-warning: #fbbf24;
+  --pdl-error: #f87171;
+  --pdl-info: #60a5fa;
+  --pure-theme-sub-menu-active-text: var(--pdl-text);
+  --pure-theme-menu-bg: var(--pdl-bg-surface);
+  --pure-theme-menu-hover: var(--pdl-bg-subtle);
+  --pure-theme-sub-menu-bg: var(--pdl-bg-surface);
+  --pure-theme-menu-text: var(--pdl-text-secondary);
+  --pure-theme-sidebar-logo: var(--pdl-bg-surface);
+  --pure-theme-menu-title-hover: var(--pdl-text);
+  --pure-theme-menu-active-before: var(--pdl-primary);
+  --el-color-primary: var(--pdl-primary);
+  --el-color-primary-light-3: #d4d4d4;
+  --el-color-primary-light-5: #a3a3a3;
+  --el-color-primary-light-7: #525254;
+  --el-color-primary-light-8: #343436;
+  --el-color-primary-light-9: #262627;
+  --el-color-primary-dark-2: #ffffff;
+  --el-bg-color: var(--pdl-bg-surface);
+  --el-bg-color-overlay: #202021;
+  --el-text-color-primary: var(--pdl-text);
+  --el-text-color-regular: var(--pdl-text);
+  --el-text-color-secondary: var(--pdl-text-secondary);
+  --el-border-color: var(--pdl-border);
+  --el-border-color-light: var(--pdl-border);
+  --el-border-color-lighter: var(--pdl-border);
+  --el-border-color-hover: var(--pdl-border-strong);
+  --el-fill-color: #343436;
+  --el-fill-color-dark: #303032;
+  --el-fill-color-light: var(--pdl-bg-subtle);
+  --el-fill-color-lighter: #202021;
+  --el-fill-color-extra-light: var(--pdl-bg-surface);
+  --el-disabled-bg-color: #262627;
+  --el-disabled-text-color: #737373;
+  --el-text-color-disabled: #737373;
+  --el-mask-color: rgb(0 0 0 / 65%);
+}
+
+html.dark .sidebar-logo-link img,
+html.dark .login-brand img,
+html.dark .login-powered img,
+html.dark .layout-footer img {
+  filter: invert(1);
+}

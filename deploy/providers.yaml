@@ -1,0 +1,20 @@
+chat:
+  driver: openai_compatible
+  base_url_env: PDL_CHAT_BASE_URL
+  api_key_env: PDL_CHAT_API_KEY
+  model_env: PDL_CHAT_MODEL
+  vendor_env: PDL_CHAT_VENDOR
+  thinking_mode_env: PDL_CHAT_THINKING_MODE
+  temperature_env: PDL_CHAT_TEMPERATURE
+  profiles:
+    aliyun:
+      non_thinking_parameter: enable_thinking=false
+    deepseek:
+      non_thinking_parameter: thinking.type=disabled
+    openai_compatible:
+      non_thinking_parameter: none
+embedding:
+  driver: openai_compatible
+  base_url_env: PDL_EMBEDDING_BASE_URL
+  api_key_env: PDL_EMBEDDING_API_KEY
+  model_env: PDL_EMBEDDING_MODEL

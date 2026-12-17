@@ -1,0 +1,48 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+api/setting.yaml
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Runtime data and build outputs
+logs/
+*.log
+tmp/
+uploads/
+dist/
+node_modules/
+admin-server
+
+# Test and coverage artifacts
+coverage/
+tests/**/coverage/
+tests/artifacts/
+playwright-report/
+test-results/
+
+# Backups and local data exports
+backups/
+*.dump
+*.backup
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

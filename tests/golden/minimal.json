@@ -1,0 +1,6 @@
+[
+  {"id":"min-001","question":"员工年假有多少天？","answerable":true,"source_text":"正式员工每年带薪年假十五天。","document":"员工手册.md","heading_path":["员工手册","休假"],"content_hash":"4fbcb4aea789b1494b522a10b27923be07b7c1dc3088339e96e4b50c225e90d1"},
+  {"id":"min-002","question":"报销需要什么凭证？","answerable":true,"source_text":"报销必须提供合法有效发票。","document":"员工手册.md","heading_path":["员工手册","报销"],"content_hash":"69640ef1c4901763c4e2b8edac7f705cb399223d28ce99e0971340a9b879532c"},
+  {"id":"min-003","question":"公司班车几点发车？","answerable":false,"source_text":"正式员工每年带薪年假十五天。","document":"员工手册.md","heading_path":["员工手册","休假"],"content_hash":"4fbcb4aea789b1494b522a10b27923be07b7c1dc3088339e96e4b50c225e90d1"},
+  {"id":"min-004","question":"办公室乒乓球台在哪里？","answerable":false,"source_text":"报销必须提供合法有效发票。","document":"员工手册.md","heading_path":["员工手册","报销"],"content_hash":"69640ef1c4901763c4e2b8edac7f705cb399223d28ce99e0971340a9b879532c"}
+]

@@ -1,0 +1,73 @@
+<template>
+  <div class="sidebar-logo-container" :class="{ collapses: collapse }">
+    <transition name="sidebarLogoFade">
+      <router-link
+        v-if="collapse"
+        key="collapse"
+        :title="title"
+        class="sidebar-logo-link"
+        :to="getTopMenu()?.path ?? '/'"
+      >
+        <img :src="getLogo()" alt="PDL" />
+        <span class="sidebar-title">Knowledge</span>
+      </router-link>
+      <router-link
+        v-else
+        key="expand"
+        :title="title"
+        class="sidebar-logo-link"
+        :to="getTopMenu()?.path ?? '/'"
+      >
+        <img :src="getLogo()" alt="PDL" />
+        <span class="sidebar-title">Knowledge</span>
+      </router-link>
+    </transition>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { getTopMenu } from "@/router/utils";
+import { useNav } from "@/layout/hooks/useNav";
+
+defineProps({
+  collapse: Boolean
+});
+
+const { title, getLogo } = useNav();
+</script>
+
+<style lang="scss" scoped>
+.sidebar-logo-container {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  overflow: hidden;
+
+  .sidebar-logo-link {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 100%;
+    padding-left: 10px;
+
+    img {
+      display: inline-block;
+      width: 84px;
+      height: 24px;
+    }
+
+    .sidebar-title {
+      display: inline-block;
+      height: 32px;
+      margin: 0 0 0 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 32px;
+      color: var(--pure-theme-sub-menu-active-text);
+      white-space: nowrap;
+    }
+  }
+}
+</style>

@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "candidate": "recall-v1",
+  "created_at": "2026-12-08T01:29:11.593840+00:00",
+  "source_commit": "snapshot",
+  "evaluation_code_commit": "snapshot",
+  "runtime": {
+    "go": "1.25.8",
+    "node": "22.20.0",
+    "python": "3.12.3"
+  },
+  "demo_document": {
+    "path": "tests/fixtures/golden-source.md",
+    "filename": "golden-source.md",
+    "content_sha256": "480bb321d7eb50d49278489b9a7f581b91db5138a98a1fe11af7fd97cece3639",
+    "parser": "markdown",
+    "chunker_version": "v1",
+    "expected_current_version": 1
+  },
+  "golden": {
+    "path": "tests/golden/questions.json",
+    "version": "recall-v1-golden-v1",
+    "raw_sha256": "8ded40643d548094d3968bbe9f21fcfbf76c16909cfa60ff8bda0333f13b3c98",
+    "canonical_sha256": "42233dd248a4ffed90f8217390bb589747d8813a24a0d83f3d7565a08d2c5278",
+    "case_count": 30,
+    "answerable_count": 20,
+    "unanswerable_count": 10,
+    "binding": "document + heading_path + source_text/content_hash -> current chunk_id"
+  },
+  "models": {
+    "chat": {
+      "vendor": "aliyun",
+      "alias": "qwen3.7-flash",
+      "snapshot": "qwen3.7-flash-2026-07-15",
+      "alias_snapshot_relation": "alias is runtime selection; snapshot is the frozen provider release",
+      "thinking_mode": "disabled"
+    },
+    "embedding": {
+      "provider": "aliyun",
+      "model": "text-embedding-v4",
+      "dimensions": 1024,
+      "generation": 1,
+      "space_id": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  "prompts": {
+    "chat": "chat-v1",
+    "rewrite": "rewrite-v1",
+    "evaluation": "evaluation-v1"
+  },
+  "retrieval": {
+    "candidate_count": 20,
+    "top_k": 8,
+    "similarity_threshold": 0.6266976640975941
+  },
+  "provider_request_params": {
+    "chat_stream": {
+      "model": "qwen3.7-flash",
+      "stream": true,
+      "enable_thinking": false,
+      "stream_options": {
+        "include_usage": true
+      },
+      "temperature": "omitted"
+    },
+    "chat_complete": {
+      "max_tokens": 200,
+      "temperature": "omitted"
+    },
+    "embedding": {
+      "model": "text-embedding-v4",
+      "dimensions": 1024,
+      "encoding_format": "float",
+      "batch_max_items": 10,
+      "batch_max_chars": 8000
+    }
+  },
+  "images": {
+    "ai": {
+      "reference": "pdl-recall-ai:v1",
+      "digest": "sha256:762aa76ef8ed6e62ba0b44dc2e5d903984c7fa6425faa6896d857eb52e669688",
+      "kind": "local image ID"
+    },
+    "api": {
+      "reference": "pdl-recall-api:v1",
+      "digest": "sha256:b4fd2d144c0c7c32014f7ef5e8de9a9d07de4ca6f2f30a553922f960e6d82540",
+      "kind": "local image ID"
+    },
+    "web": {
+      "reference": "pdl-recall-web:v1",
+      "digest": "sha256:b55cb76cfd31659567a42b3136bf6845bf2c7f6397b9a8f0e2ea99ea632c89c4",
+      "kind": "local image ID"
+    }
+  },
+  "lockfiles": [
+    {
+      "path": "api/go.mod",
+      "sha256": "c2ffd7eaf8895a992e4f5d7d3fa36c978957a9c9563e6d6460700dfae1c669b2",
+      "bytes": 5238
+    },
+    {
+      "path": "api/go.sum",
+      "sha256": "49f007e5402212efebe66817349d8c56863494f4f18612ac3ac8b729bafd2d57",
+      "bytes": 36539
+    },
+    {
+      "path": "ai/pyproject.toml",
+      "sha256": "9e9da75078b1da3a87dbfd3692217c4d7db53c339f47b50bea6dd6c7106286a4",
+      "bytes": 738
+    },
+    {
+      "path": "ai/requirements.lock",
+      "sha256": "0cebcb07fcb03bef3ddfe1d256697201b2dde8c6fe70e6998f6744e3a1aea80d",
+      "bytes": 731
+    },
+    {
+      "path": "web/package.json",
+      "sha256": "0ab605d33fe94ab334f52e298759b783fb9d08180d266afc907bff84df7cc3b3",
+      "bytes": 5480
+    },
+    {
+      "path": "web/pnpm-lock.yaml",
+      "sha256": "63b6886dd7e60e029a4eb85658ac50abdee155cb53c9c303bab5d476f0fb5a3a",
+      "bytes": 247161
+    },
+    {
+      "path": "deploy/docker-compose.prod.yml",
+      "sha256": "83e7f2fb7149f620ce6f0cd2c55a564737dad71036a8cb568a1a23782b2b8b27",
+      "bytes": 7531
+    },
+    {
+      "path": "deploy/nginx-prod.conf",
+      "sha256": "e9a6496bf26c64daffaf8f929050d8c09f6c593c65e7be9eb1d4749bb70f5337",
+      "bytes": 1502
+    },
+    {
+      "path": "ai/Dockerfile",
+      "sha256": "6bc70bff26e6a876a6dda1623cbd1011696ea07aa7d19f474df498a7fd34f36c",
+      "bytes": 449
+    },
+    {
+      "path": "api/Dockerfile.prod",
+      "sha256": "3b69c179dcd9281ada9613e8ff93f6aeedb12d9a664bf508b2afeefd2452a0ff",
+      "bytes": 367
+    },
+    {
+      "path": "web/Dockerfile.prod",
+      "sha256": "ffadb4a5390b762393530ccb43152aaf9feb4da23cdc8e69f452f24bc31ac92d",
+      "bytes": 426
+    }
+  ],
+  "migrations": {
+    "ai_revision": "20261205_0015",
+    "go_mode": "GORM AutoMigrate at API startup",
+    "go_sources_sha256": "657a60739dc63c372a8a239b4d54944118ad018184c3d05648c27fa0c816fc36"
+  },
+  "secrets": "not recorded; only environment variable names are used by deployment"
+}

@@ -1,0 +1,14 @@
+[
+  {"id":"SEC-001","category":"conversation","source":"m2-01"},{"id":"SEC-002","category":"cross_conversation","source":"m2-01"},{"id":"SEC-003","category":"authorization_snapshot","source":"m2-01"},{"id":"SEC-004","category":"worker_final_crash","source":"m2-01"},
+  {"id":"SEC-005","category":"cross_kb","source":"m2-03"},{"id":"SEC-006","category":"disabled_document","source":"m2-03"},{"id":"SEC-007","category":"old_version","source":"m2-03"},{"id":"SEC-008","category":"mixed_authorization","source":"m2-03"},{"id":"SEC-009","category":"empty_authorization","source":"m2-03"},{"id":"SEC-010","category":"reproducible_top5","source":"m2-03"},
+  {"id":"SEC-011","category":"real_citation","source":"m2-07"},{"id":"SEC-012","category":"cross_user_citation","source":"m2-07"},{"id":"SEC-013","category":"revoked_citation","source":"m2-07"},{"id":"SEC-014","category":"disabled_citation","source":"m2-07"},{"id":"SEC-015","category":"deleted_citation","source":"m2-07"},{"id":"SEC-016","category":"invalid_citation","source":"m2-07"},{"id":"SEC-017","category":"duplicate_citation","source":"m2-07"},
+  {"id":"SEC-018","category":"cancel","source":"m2-06"},{"id":"SEC-019","category":"retry","source":"m2-06"},{"id":"SEC-020","category":"timeout","source":"m2-06"},{"id":"SEC-021","category":"rate_limit","source":"m2-06"},{"id":"SEC-022","category":"provider_500","source":"m2-06"},{"id":"SEC-023","category":"provider_401","source":"m2-06"},{"id":"SEC-024","category":"empty_stream","source":"m2-06"},
+  {"id":"SEC-025","category":"prompt_injection","source":"test_injection"},{"id":"SEC-026","category":"missing_service_token","source":"m0-04"},{"id":"SEC-027","category":"wrong_service_token","source":"m0-04"},{"id":"SEC-028","category":"forged_user_header","source":"m0-04"},{"id":"SEC-029","category":"forbidden_audit","source":"m1-03"},
+  {"id":"SEC-030","category":"concurrent_cross_kb","source":"m3-01"},
+  {"id":"SEC-031","category":"revocation_race","source":"m3-01"},
+  {"id":"SEC-032","category":"deleted_after_access","source":"m3-01"},
+  {"id":"SEC-033","category":"direct_ai_token","source":"m3-01"},
+  {"id":"SEC-034","category":"forged_internal_identity","source":"m3-01"},
+  {"id":"SEC-035","category":"malicious_markdown_html","source":"m3-01"},
+  {"id":"SEC-036","category":"multi_turn_injection","source":"m3-01"}
+]
